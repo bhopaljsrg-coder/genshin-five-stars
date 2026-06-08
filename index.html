@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>提瓦特五星角色星轨图鉴</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero" id="top">
+      <nav class="topbar" aria-label="页面导航">
+        <a class="brand" href="#top" aria-label="返回顶部">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>提瓦特星轨</span>
+        </a>
+        <div class="nav-links">
+          <a href="#archive">角色</a>
+          <a href="#compare">对比</a>
+          <a href="#sources">来源</a>
+        </div>
+      </nav>
+
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Unofficial Fan Showcase · 2026.06.08</p>
+          <h1>五星角色星轨图鉴</h1>
+          <p class="lede">
+            从蒙德的风到纳塔的火，从璃月契约到枫丹审判，把已可玩的五星角色收束成一张会发光的提瓦特档案。
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#archive">浏览角色</a>
+            <a class="ghost-link" href="#compare">打开对比</a>
+          </div>
+        </div>
+
+        <div class="star-orbit" aria-label="七元素星轨装饰">
+          <div class="wish-core">
+            <span>5★</span>
+          </div>
+          <div class="orbit-ring ring-1"></div>
+          <div class="orbit-ring ring-2"></div>
+          <div class="orbit-ring ring-3"></div>
+          <div class="element-node anemo">风</div>
+          <div class="element-node geo">岩</div>
+          <div class="element-node electro">雷</div>
+          <div class="element-node dendro">草</div>
+          <div class="element-node hydro">水</div>
+          <div class="element-node pyro">火</div>
+          <div class="element-node cryo">冰</div>
+        </div>
+
+        <aside class="hero-panel">
+          <span class="panel-label">Archive Signal</span>
+          <strong id="heroTotal">0</strong>
+          <p>当前已可玩五星角色收录。支持元素、国家/地区、武器、姓名搜索与最多 3 人对比。</p>
+          <div class="mini-bars" id="heroBars"></div>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section class="section stats-section" aria-labelledby="stats-title">
+        <div class="section-heading">
+          <p class="eyebrow">Overview</p>
+          <h2 id="stats-title">七元素与七国的五星分布</h2>
+          <p>这里是角色池的快速雷达：元素倾向、国家来源和筛选后的实时数量都会跟随你的选择更新。</p>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+      </section>
+
+      <section class="section archive-section" id="archive" aria-labelledby="archive-title">
+        <div class="section-heading">
+          <p class="eyebrow">Character Archive</p>
+          <h2 id="archive-title">五星角色档案</h2>
+          <p>点击角色卡查看详情。用筛选器像调试队伍一样收窄结果，或把喜欢的角色加入对比台。</p>
+        </div>
+
+        <div class="controls">
+          <label class="search-box">
+            <span>搜索角色</span>
+            <input id="searchInput" type="search" placeholder="例如：芙宁娜 / Furina / 水" autocomplete="off" />
+          </label>
+          <label>
+            元素
+            <select id="elementFilter"></select>
+          </label>
+          <label>
+            国家/地区
+            <select id="regionFilter"></select>
+          </label>
+          <label>
+            武器
+            <select id="weaponFilter"></select>
+          </label>
+        </div>
+
+        <div class="result-line">
+          <span id="resultCount">0 位角色</span>
+          <button id="resetFilters" type="button">重置筛选</button>
+        </div>
+
+        <div class="character-grid" id="characterGrid"></div>
+      </section>
+
+      <section class="section compare-section" id="compare" aria-labelledby="compare-title">
+        <div class="section-heading">
+          <p class="eyebrow">Compare Desk</p>
+          <h2 id="compare-title">收藏与对比</h2>
+          <p>最多选择 3 位角色。适合快速比较他们的元素、国家、武器和登场版本。</p>
+        </div>
+        <div class="compare-desk" id="compareDesk"></div>
+      </section>
+
+      <section class="section source-section" id="sources" aria-labelledby="source-title">
+        <div class="source-card">
+          <div>
+            <p class="eyebrow">Sources & Note</p>
+            <h2 id="source-title">资料来源与声明</h2>
+          </div>
+          <p>
+            本页为非官方粉丝展示页，不隶属于 HoYoverse 或《原神》官方。角色数据按 2026-06-08 已可玩五星角色整理；
+            未来版本新增角色不会自动更新。页面未使用官方 Logo，视觉为原创网页表达。
+          </p>
+          <div class="source-links">
+            <a href="https://genshin.hoyoverse.com/en/character/mondstadt?char=0" target="_blank" rel="noreferrer">官方角色站</a>
+            <a href="https://genshin-impact.fandom.com/wiki/Character/List" target="_blank" rel="noreferrer">Genshin Impact Wiki Character List</a>
+            <a href="https://huggingface.co/datasets/deepghs/game_characters" target="_blank" rel="noreferrer">角色立绘索引</a>
+            <a href="https://gamewith.net/genshin-impact/article/show/24378" target="_blank" rel="noreferrer">GameWith 5★ List</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="detail-dialog" id="detailDialog">
+      <button class="close-button" id="closeDetail" type="button" aria-label="关闭详情">×</button>
+      <div class="detail-shell" id="detailShell"></div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
